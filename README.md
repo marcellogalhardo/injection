@@ -67,12 +67,32 @@ val services = ServiceCollection()
     .addSingleton<Service> { Service(get(key = "utc"), get()) }
 ```
 
+### Lifecycle & Resolution Events
+
+```kotlin
+val listener = object : ServiceEventListener() {
+    override fun createStart(descriptor: ServiceDescriptor) {
+        println("Creating ${descriptor.serviceType}")
+    }
+
+    override fun createFailed(descriptor: ServiceDescriptor, error: Throwable) {
+        println("Failed ${descriptor.serviceType}: ${error.message}")
+    }
+}
+
+val provider = ServiceProvider(
+    services = services,
+    eventListener = listener,
+)
+```
+
 ## Design Highlights
 
 - **Minimal surface**: same core primitives as `Microsoft.Extensions.DependencyInjection` (`ServiceCollection`, `ServiceProvider`, `ServiceScope`) with zero reflection, zero codegen, and explicit Kotlin factories (`create(::MyService)`).
 - **Three lifetimes**: `SINGLETON`, `SCOPED`, and `TRANSIENT` with automatic LIFO `AutoCloseable` disposal.
 - **Scope & build validation**: `validateScopes` catches captive scoped dependencies; `validateOnBuild` surfaces broken registrations up front.
 - **Keyed & generic services**: `KType` keys keep `Repository<String>` and `Repository<Int>` distinct; optional `key` separates named bindings.
+- **Lifecycle events**: optional `ServiceEventListener` observes service creation, cache hits, scopes, and disposal for logging or tracing.
 - **Thread-safe**: concurrent singleton and scoped resolution synchronized via `kotlinx-atomicfu`.
 
 ## License
