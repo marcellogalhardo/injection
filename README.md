@@ -123,15 +123,35 @@ val provider = ServiceProvider(
 
 ## Benchmarks
 
-JVM JMH microbenchmarks (Apple Silicon, JDK 25, `./gradlew :benchmarks:jvmBenchmark`):
+JVM JMH microbenchmarks (Apple Silicon, JDK 25, `./gradlew :benchmarks:jvmBenchmark`).
+
+### Primitives ([`InjectionBenchmark`](benchmarks/src/commonMain/kotlin/dev/marcellogalhardo/injection/benchmarks/InjectionBenchmark.kt))
 
 | Benchmark | Description | Time |
 |---|---|---|
-| `singletonGet` | Steady-state cached singleton lookup | ~18.9 ns/op |
-| `keyedSingletonGet` | Steady-state keyed singleton lookup | ~16.6 ns/op |
-| `scopedGet` | Steady-state cached scoped lookup | ~22.2 ns/op |
-| `transientGet` | New transient instance with scoped dependency | ~46.2 ns/op |
-| `createScopeAndResolve` | Create scope, resolve scoped service, and close | ~76.3 ns/op |
+| `singletonGet` | Steady-state cached singleton lookup | ~18.7 ns/op |
+| `keyedSingletonGet` | Steady-state keyed singleton lookup | ~17.2 ns/op |
+| `scopedGet` | Steady-state cached scoped lookup | ~20.7 ns/op |
+| `transientGet` | New transient instance with scoped dependency | ~47.0 ns/op |
+| `createConstructorRef` | Zero-reflection `create(::Service)` resolution (2 deps) | ~76.8 ns/op |
+| `getAll` | Multi-registration lookup (3 implementations) | ~45.3 ns/op |
+| `createScopeAndResolve` | Create scope, resolve scoped `AutoCloseable`, and close | ~79.8 ns/op |
+| `buildProviderValidated` | Build provider with `validateScopes` and `validateOnBuild` | ~835 ns/op |
+
+### Scaling ([`InjectionScalingBenchmark`](benchmarks/src/commonMain/kotlin/dev/marcellogalhardo/injection/benchmarks/InjectionScalingBenchmark.kt))
+
+| Benchmark | Description | 1 | 10 | 100 | 1,000 | 10,000 |
+|---|---|---|---|---|---|---|
+| `singletonLookup` | Steady-state lookup in container with N services | 16.1 ns | 17.1 ns | 16.1 ns | 26.8 ns | 17.0 ns |
+| `buildProvider` | Build `ServiceProvider` from N registrations | 24.0 ns | 165 ns | 1.76 us | 19.2 us | 174 us |
+| `getAll` | Resolve N multi-bound singletons for one interface | 24.6 ns | 72.5 ns | 578 ns | 6.75 us | 79.7 us |
+
+### Graph Depth ([`InjectionDepthBenchmark`](benchmarks/src/commonMain/kotlin/dev/marcellogalhardo/injection/benchmarks/InjectionDepthBenchmark.kt))
+
+| Benchmark | Description | 1 | 10 | 50 | 200 |
+|---|---|---|---|---|---|
+| `transientChainResolve` | Resolve transient chain of depth N | 45.2 ns | 635 ns | 10.7 us | 143 us |
+| `validateOnBuildChain` | `validateOnBuild` over transient chain of depth N | 383 ns | 4.06 us | 203 us | 10.5 ms |
 
 ## License
 
