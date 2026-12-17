@@ -1,0 +1,101 @@
+// Klib ABI Dump
+// Targets: [iosArm64, iosSimulatorArm64, js, macosArm64, wasmJs]
+// Rendering settings:
+// - Signature version: 2
+// - Show manifest properties: true
+// - Show declarations: true
+
+// Library unique name: <injection:injection-core>
+final enum class dev.marcellogalhardo.injection.core/ServiceLifetime : kotlin/Enum<dev.marcellogalhardo.injection.core/ServiceLifetime> { // dev.marcellogalhardo.injection.core/ServiceLifetime|null[0]
+    enum entry SCOPED // dev.marcellogalhardo.injection.core/ServiceLifetime.SCOPED|null[0]
+    enum entry SINGLETON // dev.marcellogalhardo.injection.core/ServiceLifetime.SINGLETON|null[0]
+    enum entry TRANSIENT // dev.marcellogalhardo.injection.core/ServiceLifetime.TRANSIENT|null[0]
+
+    final val entries // dev.marcellogalhardo.injection.core/ServiceLifetime.entries|#static{}entries[0]
+        final fun <get-entries>(): kotlin.enums/EnumEntries<dev.marcellogalhardo.injection.core/ServiceLifetime> // dev.marcellogalhardo.injection.core/ServiceLifetime.entries.<get-entries>|<get-entries>#static(){}[0]
+
+    final fun valueOf(kotlin/String): dev.marcellogalhardo.injection.core/ServiceLifetime // dev.marcellogalhardo.injection.core/ServiceLifetime.valueOf|valueOf#static(kotlin.String){}[0]
+    final fun values(): kotlin/Array<dev.marcellogalhardo.injection.core/ServiceLifetime> // dev.marcellogalhardo.injection.core/ServiceLifetime.values|values#static(){}[0]
+}
+
+abstract fun interface dev.marcellogalhardo.injection.core/ServiceScopeFactory { // dev.marcellogalhardo.injection.core/ServiceScopeFactory|null[0]
+    abstract fun createScope(): dev.marcellogalhardo.injection.core/ServiceScope // dev.marcellogalhardo.injection.core/ServiceScopeFactory.createScope|createScope(){}[0]
+}
+
+abstract interface dev.marcellogalhardo.injection.core/ServiceCollection : kotlin.collections/MutableList<dev.marcellogalhardo.injection.core/ServiceDescriptor> // dev.marcellogalhardo.injection.core/ServiceCollection|null[0]
+
+abstract interface dev.marcellogalhardo.injection.core/ServiceProvider : dev.marcellogalhardo.injection.core/ServiceScopeFactory, kotlin/AutoCloseable { // dev.marcellogalhardo.injection.core/ServiceProvider|null[0]
+    abstract fun contains(kotlin.reflect/KType, kotlin/Any? = ...): kotlin/Boolean // dev.marcellogalhardo.injection.core/ServiceProvider.contains|contains(kotlin.reflect.KType;kotlin.Any?){}[0]
+    abstract fun get(kotlin.reflect/KType, kotlin/Any? = ...): kotlin/Any // dev.marcellogalhardo.injection.core/ServiceProvider.get|get(kotlin.reflect.KType;kotlin.Any?){}[0]
+    abstract fun getAll(kotlin.reflect/KType, kotlin/Any? = ...): kotlin.collections/List<kotlin/Any> // dev.marcellogalhardo.injection.core/ServiceProvider.getAll|getAll(kotlin.reflect.KType;kotlin.Any?){}[0]
+    abstract fun getOrNull(kotlin.reflect/KType, kotlin/Any? = ...): kotlin/Any? // dev.marcellogalhardo.injection.core/ServiceProvider.getOrNull|getOrNull(kotlin.reflect.KType;kotlin.Any?){}[0]
+}
+
+abstract interface dev.marcellogalhardo.injection.core/ServiceScope : kotlin/AutoCloseable { // dev.marcellogalhardo.injection.core/ServiceScope|null[0]
+    abstract val serviceProvider // dev.marcellogalhardo.injection.core/ServiceScope.serviceProvider|{}serviceProvider[0]
+        abstract fun <get-serviceProvider>(): dev.marcellogalhardo.injection.core/ServiceProvider // dev.marcellogalhardo.injection.core/ServiceScope.serviceProvider.<get-serviceProvider>|<get-serviceProvider>(){}[0]
+}
+
+abstract class dev.marcellogalhardo.injection.core/ServiceEventListener { // dev.marcellogalhardo.injection.core/ServiceEventListener|null[0]
+    constructor <init>() // dev.marcellogalhardo.injection.core/ServiceEventListener.<init>|<init>(){}[0]
+
+    open fun cacheHit(dev.marcellogalhardo.injection.core/ServiceDescriptor) // dev.marcellogalhardo.injection.core/ServiceEventListener.cacheHit|cacheHit(dev.marcellogalhardo.injection.core.ServiceDescriptor){}[0]
+    open fun createEnd(dev.marcellogalhardo.injection.core/ServiceDescriptor, kotlin/Any) // dev.marcellogalhardo.injection.core/ServiceEventListener.createEnd|createEnd(dev.marcellogalhardo.injection.core.ServiceDescriptor;kotlin.Any){}[0]
+    open fun createFailed(dev.marcellogalhardo.injection.core/ServiceDescriptor, kotlin/Throwable) // dev.marcellogalhardo.injection.core/ServiceEventListener.createFailed|createFailed(dev.marcellogalhardo.injection.core.ServiceDescriptor;kotlin.Throwable){}[0]
+    open fun createStart(dev.marcellogalhardo.injection.core/ServiceDescriptor) // dev.marcellogalhardo.injection.core/ServiceEventListener.createStart|createStart(dev.marcellogalhardo.injection.core.ServiceDescriptor){}[0]
+    open fun providerClosed() // dev.marcellogalhardo.injection.core/ServiceEventListener.providerClosed|providerClosed(){}[0]
+    open fun scopeClosed(dev.marcellogalhardo.injection.core/ServiceScope) // dev.marcellogalhardo.injection.core/ServiceEventListener.scopeClosed|scopeClosed(dev.marcellogalhardo.injection.core.ServiceScope){}[0]
+    open fun scopeCreated(dev.marcellogalhardo.injection.core/ServiceScope) // dev.marcellogalhardo.injection.core/ServiceEventListener.scopeCreated|scopeCreated(dev.marcellogalhardo.injection.core.ServiceScope){}[0]
+
+    final object Companion { // dev.marcellogalhardo.injection.core/ServiceEventListener.Companion|null[0]
+        final val NONE // dev.marcellogalhardo.injection.core/ServiceEventListener.Companion.NONE|{}NONE[0]
+            final fun <get-NONE>(): dev.marcellogalhardo.injection.core/ServiceEventListener // dev.marcellogalhardo.injection.core/ServiceEventListener.Companion.NONE.<get-NONE>|<get-NONE>(){}[0]
+    }
+}
+
+final class dev.marcellogalhardo.injection.core/ServiceDescriptor { // dev.marcellogalhardo.injection.core/ServiceDescriptor|null[0]
+    final val key // dev.marcellogalhardo.injection.core/ServiceDescriptor.key|{}key[0]
+        final fun <get-key>(): kotlin/Any? // dev.marcellogalhardo.injection.core/ServiceDescriptor.key.<get-key>|<get-key>(){}[0]
+    final val lifetime // dev.marcellogalhardo.injection.core/ServiceDescriptor.lifetime|{}lifetime[0]
+        final fun <get-lifetime>(): dev.marcellogalhardo.injection.core/ServiceLifetime // dev.marcellogalhardo.injection.core/ServiceDescriptor.lifetime.<get-lifetime>|<get-lifetime>(){}[0]
+    final val type // dev.marcellogalhardo.injection.core/ServiceDescriptor.type|{}type[0]
+        final fun <get-type>(): kotlin.reflect/KType // dev.marcellogalhardo.injection.core/ServiceDescriptor.type.<get-type>|<get-type>(){}[0]
+
+    final object Companion { // dev.marcellogalhardo.injection.core/ServiceDescriptor.Companion|null[0]
+        final fun <#A2: kotlin/Any> scoped(kotlin.reflect/KType, kotlin/Any? = ..., kotlin/Function1<dev.marcellogalhardo.injection.core/ServiceProvider, #A2>): dev.marcellogalhardo.injection.core/ServiceDescriptor // dev.marcellogalhardo.injection.core/ServiceDescriptor.Companion.scoped|scoped(kotlin.reflect.KType;kotlin.Any?;kotlin.Function1<dev.marcellogalhardo.injection.core.ServiceProvider,0:0>){0§<kotlin.Any>}[0]
+        final fun <#A2: kotlin/Any> singleton(kotlin.reflect/KType, kotlin/Any? = ..., kotlin/Function1<dev.marcellogalhardo.injection.core/ServiceProvider, #A2>): dev.marcellogalhardo.injection.core/ServiceDescriptor // dev.marcellogalhardo.injection.core/ServiceDescriptor.Companion.singleton|singleton(kotlin.reflect.KType;kotlin.Any?;kotlin.Function1<dev.marcellogalhardo.injection.core.ServiceProvider,0:0>){0§<kotlin.Any>}[0]
+        final fun <#A2: kotlin/Any> transient(kotlin.reflect/KType, kotlin/Any? = ..., kotlin/Function1<dev.marcellogalhardo.injection.core/ServiceProvider, #A2>): dev.marcellogalhardo.injection.core/ServiceDescriptor // dev.marcellogalhardo.injection.core/ServiceDescriptor.Companion.transient|transient(kotlin.reflect.KType;kotlin.Any?;kotlin.Function1<dev.marcellogalhardo.injection.core.ServiceProvider,0:0>){0§<kotlin.Any>}[0]
+    }
+}
+
+final class dev.marcellogalhardo.injection.core/ServiceValidationException : kotlin/IllegalStateException { // dev.marcellogalhardo.injection.core/ServiceValidationException|null[0]
+    constructor <init>(kotlin.collections/List<kotlin/Throwable>) // dev.marcellogalhardo.injection.core/ServiceValidationException.<init>|<init>(kotlin.collections.List<kotlin.Throwable>){}[0]
+
+    final val errors // dev.marcellogalhardo.injection.core/ServiceValidationException.errors|{}errors[0]
+        final fun <get-errors>(): kotlin.collections/List<kotlin/Throwable> // dev.marcellogalhardo.injection.core/ServiceValidationException.errors.<get-errors>|<get-errors>(){}[0]
+}
+
+final fun (dev.marcellogalhardo.injection.core/ServiceCollection).dev.marcellogalhardo.injection.core/addIfAbsent(dev.marcellogalhardo.injection.core/ServiceDescriptor): dev.marcellogalhardo.injection.core/ServiceCollection // dev.marcellogalhardo.injection.core/addIfAbsent|addIfAbsent@dev.marcellogalhardo.injection.core.ServiceCollection(dev.marcellogalhardo.injection.core.ServiceDescriptor){}[0]
+final fun (dev.marcellogalhardo.injection.core/ServiceCollection).dev.marcellogalhardo.injection.core/removeAll(kotlin.reflect/KType, kotlin/Any? = ...): dev.marcellogalhardo.injection.core/ServiceCollection // dev.marcellogalhardo.injection.core/removeAll|removeAll@dev.marcellogalhardo.injection.core.ServiceCollection(kotlin.reflect.KType;kotlin.Any?){}[0]
+final fun (dev.marcellogalhardo.injection.core/ServiceCollection).dev.marcellogalhardo.injection.core/replace(dev.marcellogalhardo.injection.core/ServiceDescriptor): dev.marcellogalhardo.injection.core/ServiceCollection // dev.marcellogalhardo.injection.core/replace|replace@dev.marcellogalhardo.injection.core.ServiceCollection(dev.marcellogalhardo.injection.core.ServiceDescriptor){}[0]
+final fun dev.marcellogalhardo.injection.core/ServiceCollection(): dev.marcellogalhardo.injection.core/ServiceCollection // dev.marcellogalhardo.injection.core/ServiceCollection|ServiceCollection(){}[0]
+final fun dev.marcellogalhardo.injection.core/ServiceProvider(dev.marcellogalhardo.injection.core/ServiceCollection, kotlin/Boolean = ..., kotlin/Boolean = ..., dev.marcellogalhardo.injection.core/ServiceEventListener = ...): dev.marcellogalhardo.injection.core/ServiceProvider // dev.marcellogalhardo.injection.core/ServiceProvider|ServiceProvider(dev.marcellogalhardo.injection.core.ServiceCollection;kotlin.Boolean;kotlin.Boolean;dev.marcellogalhardo.injection.core.ServiceEventListener){}[0]
+final inline fun <#A: reified kotlin/Any, #B: reified kotlin/Any, #C: reified kotlin/Any, #D: reified kotlin/Any, #E: reified kotlin/Any, #F: reified kotlin/Any, #G: reified kotlin/Any, #H: reified kotlin/Any, #I: reified kotlin/Any> (dev.marcellogalhardo.injection.core/ServiceProvider).dev.marcellogalhardo.injection.core/create(kotlin/Function8<#B, #C, #D, #E, #F, #G, #H, #I, #A>): #A // dev.marcellogalhardo.injection.core/create|create@dev.marcellogalhardo.injection.core.ServiceProvider(kotlin.Function8<0:1,0:2,0:3,0:4,0:5,0:6,0:7,0:8,0:0>){0§<kotlin.Any>;1§<kotlin.Any>;2§<kotlin.Any>;3§<kotlin.Any>;4§<kotlin.Any>;5§<kotlin.Any>;6§<kotlin.Any>;7§<kotlin.Any>;8§<kotlin.Any>}[0]
+final inline fun <#A: reified kotlin/Any, #B: reified kotlin/Any, #C: reified kotlin/Any, #D: reified kotlin/Any, #E: reified kotlin/Any, #F: reified kotlin/Any, #G: reified kotlin/Any, #H: reified kotlin/Any> (dev.marcellogalhardo.injection.core/ServiceProvider).dev.marcellogalhardo.injection.core/create(kotlin/Function7<#B, #C, #D, #E, #F, #G, #H, #A>): #A // dev.marcellogalhardo.injection.core/create|create@dev.marcellogalhardo.injection.core.ServiceProvider(kotlin.Function7<0:1,0:2,0:3,0:4,0:5,0:6,0:7,0:0>){0§<kotlin.Any>;1§<kotlin.Any>;2§<kotlin.Any>;3§<kotlin.Any>;4§<kotlin.Any>;5§<kotlin.Any>;6§<kotlin.Any>;7§<kotlin.Any>}[0]
+final inline fun <#A: reified kotlin/Any, #B: reified kotlin/Any, #C: reified kotlin/Any, #D: reified kotlin/Any, #E: reified kotlin/Any, #F: reified kotlin/Any, #G: reified kotlin/Any> (dev.marcellogalhardo.injection.core/ServiceProvider).dev.marcellogalhardo.injection.core/create(kotlin/Function6<#B, #C, #D, #E, #F, #G, #A>): #A // dev.marcellogalhardo.injection.core/create|create@dev.marcellogalhardo.injection.core.ServiceProvider(kotlin.Function6<0:1,0:2,0:3,0:4,0:5,0:6,0:0>){0§<kotlin.Any>;1§<kotlin.Any>;2§<kotlin.Any>;3§<kotlin.Any>;4§<kotlin.Any>;5§<kotlin.Any>;6§<kotlin.Any>}[0]
+final inline fun <#A: reified kotlin/Any, #B: reified kotlin/Any, #C: reified kotlin/Any, #D: reified kotlin/Any, #E: reified kotlin/Any, #F: reified kotlin/Any> (dev.marcellogalhardo.injection.core/ServiceProvider).dev.marcellogalhardo.injection.core/create(kotlin/Function5<#B, #C, #D, #E, #F, #A>): #A // dev.marcellogalhardo.injection.core/create|create@dev.marcellogalhardo.injection.core.ServiceProvider(kotlin.Function5<0:1,0:2,0:3,0:4,0:5,0:0>){0§<kotlin.Any>;1§<kotlin.Any>;2§<kotlin.Any>;3§<kotlin.Any>;4§<kotlin.Any>;5§<kotlin.Any>}[0]
+final inline fun <#A: reified kotlin/Any, #B: reified kotlin/Any, #C: reified kotlin/Any, #D: reified kotlin/Any, #E: reified kotlin/Any> (dev.marcellogalhardo.injection.core/ServiceProvider).dev.marcellogalhardo.injection.core/create(kotlin/Function4<#B, #C, #D, #E, #A>): #A // dev.marcellogalhardo.injection.core/create|create@dev.marcellogalhardo.injection.core.ServiceProvider(kotlin.Function4<0:1,0:2,0:3,0:4,0:0>){0§<kotlin.Any>;1§<kotlin.Any>;2§<kotlin.Any>;3§<kotlin.Any>;4§<kotlin.Any>}[0]
+final inline fun <#A: reified kotlin/Any, #B: reified kotlin/Any, #C: reified kotlin/Any, #D: reified kotlin/Any> (dev.marcellogalhardo.injection.core/ServiceProvider).dev.marcellogalhardo.injection.core/create(kotlin/Function3<#B, #C, #D, #A>): #A // dev.marcellogalhardo.injection.core/create|create@dev.marcellogalhardo.injection.core.ServiceProvider(kotlin.Function3<0:1,0:2,0:3,0:0>){0§<kotlin.Any>;1§<kotlin.Any>;2§<kotlin.Any>;3§<kotlin.Any>}[0]
+final inline fun <#A: reified kotlin/Any, #B: reified kotlin/Any, #C: reified kotlin/Any> (dev.marcellogalhardo.injection.core/ServiceProvider).dev.marcellogalhardo.injection.core/create(kotlin/Function2<#B, #C, #A>): #A // dev.marcellogalhardo.injection.core/create|create@dev.marcellogalhardo.injection.core.ServiceProvider(kotlin.Function2<0:1,0:2,0:0>){0§<kotlin.Any>;1§<kotlin.Any>;2§<kotlin.Any>}[0]
+final inline fun <#A: reified kotlin/Any, #B: reified kotlin/Any> (dev.marcellogalhardo.injection.core/ServiceProvider).dev.marcellogalhardo.injection.core/create(kotlin/Function1<#B, #A>): #A // dev.marcellogalhardo.injection.core/create|create@dev.marcellogalhardo.injection.core.ServiceProvider(kotlin.Function1<0:1,0:0>){0§<kotlin.Any>;1§<kotlin.Any>}[0]
+final inline fun <#A: reified kotlin/Any> (dev.marcellogalhardo.injection.core/ServiceCollection).dev.marcellogalhardo.injection.core/addScoped(kotlin/Any? = ..., noinline kotlin/Function1<dev.marcellogalhardo.injection.core/ServiceProvider, #A>): dev.marcellogalhardo.injection.core/ServiceCollection // dev.marcellogalhardo.injection.core/addScoped|addScoped@dev.marcellogalhardo.injection.core.ServiceCollection(kotlin.Any?;kotlin.Function1<dev.marcellogalhardo.injection.core.ServiceProvider,0:0>){0§<kotlin.Any>}[0]
+final inline fun <#A: reified kotlin/Any> (dev.marcellogalhardo.injection.core/ServiceCollection).dev.marcellogalhardo.injection.core/addScopedIfAbsent(kotlin/Any? = ..., noinline kotlin/Function1<dev.marcellogalhardo.injection.core/ServiceProvider, #A>): dev.marcellogalhardo.injection.core/ServiceCollection // dev.marcellogalhardo.injection.core/addScopedIfAbsent|addScopedIfAbsent@dev.marcellogalhardo.injection.core.ServiceCollection(kotlin.Any?;kotlin.Function1<dev.marcellogalhardo.injection.core.ServiceProvider,0:0>){0§<kotlin.Any>}[0]
+final inline fun <#A: reified kotlin/Any> (dev.marcellogalhardo.injection.core/ServiceCollection).dev.marcellogalhardo.injection.core/addSingleton(kotlin/Any? = ..., noinline kotlin/Function1<dev.marcellogalhardo.injection.core/ServiceProvider, #A>): dev.marcellogalhardo.injection.core/ServiceCollection // dev.marcellogalhardo.injection.core/addSingleton|addSingleton@dev.marcellogalhardo.injection.core.ServiceCollection(kotlin.Any?;kotlin.Function1<dev.marcellogalhardo.injection.core.ServiceProvider,0:0>){0§<kotlin.Any>}[0]
+final inline fun <#A: reified kotlin/Any> (dev.marcellogalhardo.injection.core/ServiceCollection).dev.marcellogalhardo.injection.core/addSingletonIfAbsent(kotlin/Any? = ..., noinline kotlin/Function1<dev.marcellogalhardo.injection.core/ServiceProvider, #A>): dev.marcellogalhardo.injection.core/ServiceCollection // dev.marcellogalhardo.injection.core/addSingletonIfAbsent|addSingletonIfAbsent@dev.marcellogalhardo.injection.core.ServiceCollection(kotlin.Any?;kotlin.Function1<dev.marcellogalhardo.injection.core.ServiceProvider,0:0>){0§<kotlin.Any>}[0]
+final inline fun <#A: reified kotlin/Any> (dev.marcellogalhardo.injection.core/ServiceCollection).dev.marcellogalhardo.injection.core/addTransient(kotlin/Any? = ..., noinline kotlin/Function1<dev.marcellogalhardo.injection.core/ServiceProvider, #A>): dev.marcellogalhardo.injection.core/ServiceCollection // dev.marcellogalhardo.injection.core/addTransient|addTransient@dev.marcellogalhardo.injection.core.ServiceCollection(kotlin.Any?;kotlin.Function1<dev.marcellogalhardo.injection.core.ServiceProvider,0:0>){0§<kotlin.Any>}[0]
+final inline fun <#A: reified kotlin/Any> (dev.marcellogalhardo.injection.core/ServiceCollection).dev.marcellogalhardo.injection.core/addTransientIfAbsent(kotlin/Any? = ..., noinline kotlin/Function1<dev.marcellogalhardo.injection.core/ServiceProvider, #A>): dev.marcellogalhardo.injection.core/ServiceCollection // dev.marcellogalhardo.injection.core/addTransientIfAbsent|addTransientIfAbsent@dev.marcellogalhardo.injection.core.ServiceCollection(kotlin.Any?;kotlin.Function1<dev.marcellogalhardo.injection.core.ServiceProvider,0:0>){0§<kotlin.Any>}[0]
+final inline fun <#A: reified kotlin/Any> (dev.marcellogalhardo.injection.core/ServiceProvider).dev.marcellogalhardo.injection.core/contains(kotlin/Any? = ...): kotlin/Boolean // dev.marcellogalhardo.injection.core/contains|contains@dev.marcellogalhardo.injection.core.ServiceProvider(kotlin.Any?){0§<kotlin.Any>}[0]
+final inline fun <#A: reified kotlin/Any> (dev.marcellogalhardo.injection.core/ServiceProvider).dev.marcellogalhardo.injection.core/create(kotlin/Function0<#A>): #A // dev.marcellogalhardo.injection.core/create|create@dev.marcellogalhardo.injection.core.ServiceProvider(kotlin.Function0<0:0>){0§<kotlin.Any>}[0]
+final inline fun <#A: reified kotlin/Any> (dev.marcellogalhardo.injection.core/ServiceProvider).dev.marcellogalhardo.injection.core/get(kotlin/Any? = ...): #A // dev.marcellogalhardo.injection.core/get|get@dev.marcellogalhardo.injection.core.ServiceProvider(kotlin.Any?){0§<kotlin.Any>}[0]
+final inline fun <#A: reified kotlin/Any> (dev.marcellogalhardo.injection.core/ServiceProvider).dev.marcellogalhardo.injection.core/getAll(kotlin/Any? = ...): kotlin.collections/List<#A> // dev.marcellogalhardo.injection.core/getAll|getAll@dev.marcellogalhardo.injection.core.ServiceProvider(kotlin.Any?){0§<kotlin.Any>}[0]
+final inline fun <#A: reified kotlin/Any> (dev.marcellogalhardo.injection.core/ServiceProvider).dev.marcellogalhardo.injection.core/getOrNull(kotlin/Any? = ...): #A? // dev.marcellogalhardo.injection.core/getOrNull|getOrNull@dev.marcellogalhardo.injection.core.ServiceProvider(kotlin.Any?){0§<kotlin.Any>}[0]

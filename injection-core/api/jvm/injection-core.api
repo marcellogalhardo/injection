@@ -1,0 +1,89 @@
+public abstract interface class dev/marcellogalhardo/injection/core/ServiceCollection : java/util/List, kotlin/jvm/internal/markers/KMutableList {
+}
+
+public final class dev/marcellogalhardo/injection/core/ServiceCollectionKt {
+	public static final fun ServiceCollection ()Ldev/marcellogalhardo/injection/core/ServiceCollection;
+	public static final fun addIfAbsent (Ldev/marcellogalhardo/injection/core/ServiceCollection;Ldev/marcellogalhardo/injection/core/ServiceDescriptor;)Ldev/marcellogalhardo/injection/core/ServiceCollection;
+	public static final fun removeAll (Ldev/marcellogalhardo/injection/core/ServiceCollection;Lkotlin/reflect/KType;Ljava/lang/Object;)Ldev/marcellogalhardo/injection/core/ServiceCollection;
+	public static synthetic fun removeAll$default (Ldev/marcellogalhardo/injection/core/ServiceCollection;Lkotlin/reflect/KType;Ljava/lang/Object;ILjava/lang/Object;)Ldev/marcellogalhardo/injection/core/ServiceCollection;
+	public static final fun replace (Ldev/marcellogalhardo/injection/core/ServiceCollection;Ldev/marcellogalhardo/injection/core/ServiceDescriptor;)Ldev/marcellogalhardo/injection/core/ServiceCollection;
+}
+
+public final class dev/marcellogalhardo/injection/core/ServiceDescriptor {
+	public static final field Companion Ldev/marcellogalhardo/injection/core/ServiceDescriptor$Companion;
+	public synthetic fun <init> (Lkotlin/reflect/KType;Ljava/lang/Object;Ldev/marcellogalhardo/injection/core/ServiceLifetime;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun getKey ()Ljava/lang/Object;
+	public final fun getLifetime ()Ldev/marcellogalhardo/injection/core/ServiceLifetime;
+	public final fun getType ()Lkotlin/reflect/KType;
+}
+
+public final class dev/marcellogalhardo/injection/core/ServiceDescriptor$Companion {
+	public final fun scoped (Lkotlin/reflect/KType;Ljava/lang/Object;Lkotlin/jvm/functions/Function1;)Ldev/marcellogalhardo/injection/core/ServiceDescriptor;
+	public static synthetic fun scoped$default (Ldev/marcellogalhardo/injection/core/ServiceDescriptor$Companion;Lkotlin/reflect/KType;Ljava/lang/Object;Lkotlin/jvm/functions/Function1;ILjava/lang/Object;)Ldev/marcellogalhardo/injection/core/ServiceDescriptor;
+	public final fun singleton (Lkotlin/reflect/KType;Ljava/lang/Object;Lkotlin/jvm/functions/Function1;)Ldev/marcellogalhardo/injection/core/ServiceDescriptor;
+	public static synthetic fun singleton$default (Ldev/marcellogalhardo/injection/core/ServiceDescriptor$Companion;Lkotlin/reflect/KType;Ljava/lang/Object;Lkotlin/jvm/functions/Function1;ILjava/lang/Object;)Ldev/marcellogalhardo/injection/core/ServiceDescriptor;
+	public final fun transient (Lkotlin/reflect/KType;Ljava/lang/Object;Lkotlin/jvm/functions/Function1;)Ldev/marcellogalhardo/injection/core/ServiceDescriptor;
+	public static synthetic fun transient$default (Ldev/marcellogalhardo/injection/core/ServiceDescriptor$Companion;Lkotlin/reflect/KType;Ljava/lang/Object;Lkotlin/jvm/functions/Function1;ILjava/lang/Object;)Ldev/marcellogalhardo/injection/core/ServiceDescriptor;
+}
+
+public abstract class dev/marcellogalhardo/injection/core/ServiceEventListener {
+	public static final field Companion Ldev/marcellogalhardo/injection/core/ServiceEventListener$Companion;
+	public fun <init> ()V
+	public fun cacheHit (Ldev/marcellogalhardo/injection/core/ServiceDescriptor;)V
+	public fun createEnd (Ldev/marcellogalhardo/injection/core/ServiceDescriptor;Ljava/lang/Object;)V
+	public fun createFailed (Ldev/marcellogalhardo/injection/core/ServiceDescriptor;Ljava/lang/Throwable;)V
+	public fun createStart (Ldev/marcellogalhardo/injection/core/ServiceDescriptor;)V
+	public fun providerClosed ()V
+	public fun scopeClosed (Ldev/marcellogalhardo/injection/core/ServiceScope;)V
+	public fun scopeCreated (Ldev/marcellogalhardo/injection/core/ServiceScope;)V
+}
+
+public final class dev/marcellogalhardo/injection/core/ServiceEventListener$Companion {
+	public final fun getNONE ()Ldev/marcellogalhardo/injection/core/ServiceEventListener;
+}
+
+public final class dev/marcellogalhardo/injection/core/ServiceLifetime : java/lang/Enum {
+	public static final field SCOPED Ldev/marcellogalhardo/injection/core/ServiceLifetime;
+	public static final field SINGLETON Ldev/marcellogalhardo/injection/core/ServiceLifetime;
+	public static final field TRANSIENT Ldev/marcellogalhardo/injection/core/ServiceLifetime;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Ldev/marcellogalhardo/injection/core/ServiceLifetime;
+	public static fun values ()[Ldev/marcellogalhardo/injection/core/ServiceLifetime;
+}
+
+public abstract interface class dev/marcellogalhardo/injection/core/ServiceProvider : dev/marcellogalhardo/injection/core/ServiceScopeFactory, java/lang/AutoCloseable {
+	public abstract fun contains (Lkotlin/reflect/KType;Ljava/lang/Object;)Z
+	public static synthetic fun contains$default (Ldev/marcellogalhardo/injection/core/ServiceProvider;Lkotlin/reflect/KType;Ljava/lang/Object;ILjava/lang/Object;)Z
+	public abstract fun get (Lkotlin/reflect/KType;Ljava/lang/Object;)Ljava/lang/Object;
+	public static synthetic fun get$default (Ldev/marcellogalhardo/injection/core/ServiceProvider;Lkotlin/reflect/KType;Ljava/lang/Object;ILjava/lang/Object;)Ljava/lang/Object;
+	public abstract fun getAll (Lkotlin/reflect/KType;Ljava/lang/Object;)Ljava/util/List;
+	public static synthetic fun getAll$default (Ldev/marcellogalhardo/injection/core/ServiceProvider;Lkotlin/reflect/KType;Ljava/lang/Object;ILjava/lang/Object;)Ljava/util/List;
+	public abstract fun getOrNull (Lkotlin/reflect/KType;Ljava/lang/Object;)Ljava/lang/Object;
+	public static synthetic fun getOrNull$default (Ldev/marcellogalhardo/injection/core/ServiceProvider;Lkotlin/reflect/KType;Ljava/lang/Object;ILjava/lang/Object;)Ljava/lang/Object;
+}
+
+public final class dev/marcellogalhardo/injection/core/ServiceProvider$DefaultImpls {
+	public static synthetic fun contains$default (Ldev/marcellogalhardo/injection/core/ServiceProvider;Lkotlin/reflect/KType;Ljava/lang/Object;ILjava/lang/Object;)Z
+	public static synthetic fun get$default (Ldev/marcellogalhardo/injection/core/ServiceProvider;Lkotlin/reflect/KType;Ljava/lang/Object;ILjava/lang/Object;)Ljava/lang/Object;
+	public static synthetic fun getAll$default (Ldev/marcellogalhardo/injection/core/ServiceProvider;Lkotlin/reflect/KType;Ljava/lang/Object;ILjava/lang/Object;)Ljava/util/List;
+	public static synthetic fun getOrNull$default (Ldev/marcellogalhardo/injection/core/ServiceProvider;Lkotlin/reflect/KType;Ljava/lang/Object;ILjava/lang/Object;)Ljava/lang/Object;
+}
+
+public final class dev/marcellogalhardo/injection/core/ServiceProviderKt {
+	public static final fun ServiceProvider (Ldev/marcellogalhardo/injection/core/ServiceCollection;ZZLdev/marcellogalhardo/injection/core/ServiceEventListener;)Ldev/marcellogalhardo/injection/core/ServiceProvider;
+	public static synthetic fun ServiceProvider$default (Ldev/marcellogalhardo/injection/core/ServiceCollection;ZZLdev/marcellogalhardo/injection/core/ServiceEventListener;ILjava/lang/Object;)Ldev/marcellogalhardo/injection/core/ServiceProvider;
+}
+
+public abstract interface class dev/marcellogalhardo/injection/core/ServiceScope : java/lang/AutoCloseable {
+	public abstract fun getServiceProvider ()Ldev/marcellogalhardo/injection/core/ServiceProvider;
+}
+
+public abstract interface class dev/marcellogalhardo/injection/core/ServiceScopeFactory {
+	public abstract fun createScope ()Ldev/marcellogalhardo/injection/core/ServiceScope;
+}
+
+public final class dev/marcellogalhardo/injection/core/ServiceValidationException : java/lang/IllegalStateException {
+	public fun <init> (Ljava/util/List;)V
+	public final fun getErrors ()Ljava/util/List;
+}
+
