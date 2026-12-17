@@ -57,7 +57,7 @@ class LocalServiceProviderTest {
     }
 
     @Test
-    fun serviceScopeProviderScopesAndDisposesOnLeave() = runCompositionTest {
+    fun rememberServiceScopeScopesAndDisposesOnLeave() = runCompositionTest {
         val root = ServiceProvider(
             services = ServiceCollection()
                 .addSingleton { Clock() }
@@ -66,16 +66,17 @@ class LocalServiceProviderTest {
         )
         try {
             var showScope by mutableStateOf(true)
+            var tick by mutableStateOf(0)
             var firstSession: Session? = null
             var secondSession: Session? = null
 
             setContent {
                 CompositionLocalProvider(LocalServiceProvider provides root) {
                     if (showScope) {
-                        ServiceScopeProvider {
-                            firstSession = LocalServiceProvider.current.get<Session>()
-                            secondSession = LocalServiceProvider.current.get<Session>()
-                        }
+                        val _ = tick
+                        val scope = rememberServiceScope()
+                        firstSession = scope.serviceProvider.get<Session>()
+                        secondSession = scope.serviceProvider.get<Session>()
                     }
                 }
             }
@@ -84,6 +85,13 @@ class LocalServiceProviderTest {
             assertSame(initialSession, secondSession)
             assertFalse(initialSession.closed)
 
+            // Recomposition reuses the same scope and scoped instance.
+            tick = 1
+            advanceFrame()
+            assertSame(initialSession, firstSession)
+            assertFalse(initialSession.closed)
+
+            // Leaving composition closes the scope and its AutoCloseable services.
             showScope = false
             advanceFrame()
             assertTrue(initialSession.closed)

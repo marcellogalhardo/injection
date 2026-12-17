@@ -1,5 +1,5 @@
 public final class dev/marcellogalhardo/injection/compose/LocalServiceProviderKt {
-	public static final fun ServiceScopeProvider (Ldev/marcellogalhardo/injection/core/ServiceProvider;Lkotlin/jvm/functions/Function2;Landroidx/compose/runtime/Composer;II)V
 	public static final fun getLocalServiceProvider ()Landroidx/compose/runtime/ProvidableCompositionLocal;
+	public static final fun rememberServiceScope (Ldev/marcellogalhardo/injection/core/ServiceProvider;Landroidx/compose/runtime/Composer;II)Ldev/marcellogalhardo/injection/core/ServiceScope;
 }
 

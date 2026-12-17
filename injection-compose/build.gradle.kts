@@ -69,6 +69,6 @@ mavenPublishing {
     }
     pom {
         name.set("injection-compose")
-        description.set("Compose Multiplatform bindings providing LocalServiceProvider and ServiceScopeProvider for injection-core.")
+        description.set("Compose Multiplatform bindings providing LocalServiceProvider and rememberServiceScope for injection-core.")
     }
 }

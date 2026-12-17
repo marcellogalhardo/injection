@@ -1,17 +1,17 @@
 package dev.marcellogalhardo.injection.compose
 
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.CompositionLocalProvider
-import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.ProvidableCompositionLocal
+import androidx.compose.runtime.RememberObserver
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.staticCompositionLocalOf
 import dev.marcellogalhardo.injection.core.ServiceProvider
+import dev.marcellogalhardo.injection.core.ServiceScope
 
 /**
  * Provides the active [ServiceProvider] to a Compose tree.
  *
- * Throws [IllegalStateException] when read without an enclosing [CompositionLocalProvider].
+ * Throws [IllegalStateException] when read without an enclosing `CompositionLocalProvider`.
  */
 public val LocalServiceProvider: ProvidableCompositionLocal<ServiceProvider> =
     staticCompositionLocalOf {
@@ -19,18 +19,16 @@ public val LocalServiceProvider: ProvidableCompositionLocal<ServiceProvider> =
     }
 
 /**
- * Creates a [dev.marcellogalhardo.injection.core.ServiceScope] from [parent], binds its
- * `serviceProvider` into [LocalServiceProvider] for [content], and closes the scope
- * automatically when this composable leaves the composition.
+ * Creates and remembers a [ServiceScope] from [parent], closing it automatically when this
+ * composable leaves the composition, when [parent] changes, or if composition is abandoned.
  */
 @Composable
-public fun ServiceScopeProvider(
+public fun rememberServiceScope(
     parent: ServiceProvider = LocalServiceProvider.current,
-    content: @Composable () -> Unit,
-) {
-    val scope = remember(parent) { parent.createScope() }
-    DisposableEffect(scope) {
-        onDispose { scope.close() }
-    }
-    CompositionLocalProvider(LocalServiceProvider provides scope.serviceProvider, content = content)
+): ServiceScope = remember(parent) { ServiceScopeHolder(parent.createScope()) }.scope
+
+private class ServiceScopeHolder(val scope: ServiceScope) : RememberObserver {
+    override fun onRemembered() = Unit
+    override fun onForgotten() = scope.close()
+    override fun onAbandoned() = scope.close()
 }
