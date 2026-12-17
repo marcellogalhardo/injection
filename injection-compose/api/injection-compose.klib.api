@@ -1,0 +1,12 @@
+// Klib ABI Dump
+// Targets: [iosArm64, iosSimulatorArm64, js, macosArm64, wasmJs]
+// Rendering settings:
+// - Signature version: 2
+// - Show manifest properties: true
+// - Show declarations: true
+
+// Library unique name: <injection:injection-compose>
+final val dev.marcellogalhardo.injection.compose/LocalServiceProvider // dev.marcellogalhardo.injection.compose/LocalServiceProvider|{}LocalServiceProvider[0]
+    final fun <get-LocalServiceProvider>(): androidx.compose.runtime/ProvidableCompositionLocal<dev.marcellogalhardo.injection.core/ServiceProvider> // dev.marcellogalhardo.injection.compose/LocalServiceProvider.<get-LocalServiceProvider>|<get-LocalServiceProvider>(){}[0]
+
+final fun dev.marcellogalhardo.injection.compose/ServiceScopeProvider(dev.marcellogalhardo.injection.core/ServiceProvider?, kotlin/Function2<androidx.compose.runtime/Composer, kotlin/Int, kotlin/Unit>, androidx.compose.runtime/Composer?, kotlin/Int, kotlin/Int) // dev.marcellogalhardo.injection.compose/ServiceScopeProvider|ServiceScopeProvider(dev.marcellogalhardo.injection.core.ServiceProvider?;kotlin.Function2<androidx.compose.runtime.Composer,kotlin.Int,kotlin.Unit>;androidx.compose.runtime.Composer?;kotlin.Int;kotlin.Int){}[0]
