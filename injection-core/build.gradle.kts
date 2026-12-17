@@ -66,6 +66,6 @@ mavenPublishing {
     }
     pom {
         name.set("injection-core")
-        description.set("Minimal, zero-reflection Kotlin Multiplatform dependency injection modeled after Microsoft.Extensions.DependencyInjection.")
+        description.set("Zero-reflection, zero-codegen Kotlin Multiplatform DI container modeled after Microsoft.Extensions.DependencyInjection.")
     }
 }

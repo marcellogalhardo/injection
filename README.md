@@ -1,6 +1,6 @@
 # Injection
 
-A minimal Kotlin Multiplatform implementation of [Microsoft.Extensions.DependencyInjection](https://learn.microsoft.com/en-us/dotnet/core/extensions/dependency-injection): zero-reflection, zero-codegen dependency injection that runs on any Kotlin target.
+A Kotlin Multiplatform implementation of [Microsoft.Extensions.DependencyInjection](https://learn.microsoft.com/en-us/dotnet/core/extensions/dependency-injection): zero-reflection, zero-codegen DI container that runs on any Kotlin target.
 
 ## Modules
 
