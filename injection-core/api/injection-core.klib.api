@@ -47,10 +47,7 @@ abstract class dev.marcellogalhardo.injection.core/ServiceEventListener { // dev
     open fun scopeClosed(dev.marcellogalhardo.injection.core/ServiceScope) // dev.marcellogalhardo.injection.core/ServiceEventListener.scopeClosed|scopeClosed(dev.marcellogalhardo.injection.core.ServiceScope){}[0]
     open fun scopeCreated(dev.marcellogalhardo.injection.core/ServiceScope) // dev.marcellogalhardo.injection.core/ServiceEventListener.scopeCreated|scopeCreated(dev.marcellogalhardo.injection.core.ServiceScope){}[0]
 
-    final object Companion { // dev.marcellogalhardo.injection.core/ServiceEventListener.Companion|null[0]
-        final val NONE // dev.marcellogalhardo.injection.core/ServiceEventListener.Companion.NONE|{}NONE[0]
-            final fun <get-NONE>(): dev.marcellogalhardo.injection.core/ServiceEventListener // dev.marcellogalhardo.injection.core/ServiceEventListener.Companion.NONE.<get-NONE>|<get-NONE>(){}[0]
-    }
+    final object None : dev.marcellogalhardo.injection.core/ServiceEventListener // dev.marcellogalhardo.injection.core/ServiceEventListener.None|null[0]
 }
 
 final class dev.marcellogalhardo.injection.core/ServiceDescriptor { // dev.marcellogalhardo.injection.core/ServiceDescriptor|null[0]

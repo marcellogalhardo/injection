@@ -31,8 +31,6 @@ public abstract class ServiceEventListener {
     /** Called when the root [ServiceProvider] finishes closing. */
     public open fun providerClosed() {}
 
-    public companion object {
-        /** No-op default listener. */
-        public val NONE: ServiceEventListener = object : ServiceEventListener() {}
-    }
+    /** No-op default listener. */
+    public object None : ServiceEventListener()
 }

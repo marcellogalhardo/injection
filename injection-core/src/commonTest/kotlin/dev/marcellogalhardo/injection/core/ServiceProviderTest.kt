@@ -827,7 +827,7 @@ class ServiceProviderTest {
 private fun createProvider(
     validateScopes: Boolean = false,
     validateOnBuild: Boolean = false,
-    eventListener: ServiceEventListener = ServiceEventListener.NONE,
+    eventListener: ServiceEventListener = ServiceEventListener.None,
     configure: ServiceCollection.() -> Unit,
 ): ServiceProvider = ServiceProvider(
     services = ServiceCollection().apply(configure),

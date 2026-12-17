@@ -47,7 +47,7 @@ public fun ServiceProvider(
     services: ServiceCollection,
     validateScopes: Boolean = false,
     validateOnBuild: Boolean = false,
-    eventListener: ServiceEventListener = ServiceEventListener.NONE,
+    eventListener: ServiceEventListener = ServiceEventListener.None,
 ): ServiceProvider = DefaultServiceProvider(
     descriptors = services.toList(),
     validateScopes = validateScopes,
