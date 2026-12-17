@@ -4,17 +4,17 @@ A minimal Kotlin Multiplatform implementation of [Microsoft.Extensions.Dependenc
 
 ## Modules
 
-- **`injection-core`**: `ServiceCollection`, `ServiceProvider`, `ServiceScope`, `ServiceScopeFactory`, `ServiceDescriptor`, `ServiceLifetime`, `ServiceEventListener`, `create`.
+- `injection-core`: `ServiceCollection`, `ServiceProvider`, `ServiceScope`, `ServiceScopeFactory`, `ServiceDescriptor`, `ServiceLifetime`, `ServiceEventListener`, `create`.
 
-The Android artifact ships with a bundled **ART Baseline Profile** (`baseline-prof.txt`).
+All Android artifacts ship with bundled ART Baseline Profiles.
 
 ## Targets
 
-- **Android** (`minSdk = 21`)
-- **JVM** (JDK 11)
-- **iOS** (`iosArm64`, `iosSimulatorArm64`)
-- **macOS** (`macosArm64`)
-- **Web** (`js`, `wasmJs`)
+- Android (`minSdk = 21`)
+- JVM (JDK 11)
+- iOS (`iosArm64`, `iosSimulatorArm64`)
+- macOS (`macosArm64`)
+- Web (`js`, `wasmJs`)
 
 ## Installation
 
