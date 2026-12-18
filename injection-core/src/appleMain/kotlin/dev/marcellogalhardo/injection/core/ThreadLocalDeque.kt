@@ -4,14 +4,14 @@ import kotlinx.atomicfu.locks.SynchronizedObject
 import kotlinx.atomicfu.locks.synchronized
 import platform.posix.pthread_self
 
-internal actual fun <T> threadLocalDeque(): ThreadLocalDeque<T> = object : ThreadLocalDeque<T> {
+internal actual fun <T> threadLocalValue(initial: () -> T): ThreadLocalValue<T> = object : ThreadLocalValue<T> {
     private val lock = SynchronizedObject()
-    private val stacks = HashMap<Any?, ArrayDeque<T>>()
+    private val values = HashMap<Any?, T>()
 
-    override fun get(): ArrayDeque<T> {
+    override fun get(): T {
         val threadKey = pthread_self()
         return synchronized(lock) {
-            stacks.getOrPut(threadKey) { ArrayDeque() }
+            values.getOrPut(threadKey, initial)
         }
     }
 }

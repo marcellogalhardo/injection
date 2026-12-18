@@ -151,8 +151,8 @@ JVM JMH microbenchmarks (Apple Silicon, JDK 25, `./gradlew :benchmarks:jvmBenchm
 
 | Benchmark | Description | 1 | 10 | 50 | 200 |
 |---|---|---|---|---|---|
-| `transientChainResolve` | Resolve transient chain of depth N | 45.2 ns | 635 ns | 10.7 us | 143 us |
-| `validateOnBuildChain` | `validateOnBuild` over transient chain of depth N | 383 ns | 4.06 us | 203 us | 10.5 ms |
+| `transientChainResolve` | Resolve transient chain of depth N | 53.3 ns | 482 ns | 1.99 us | 8.27 us |
+| `validateOnBuildChain` | `validateOnBuild` over transient chain of depth N | 437 ns | 4.85 us | 71.3 us | 1.06 ms |
 
 ## License
 

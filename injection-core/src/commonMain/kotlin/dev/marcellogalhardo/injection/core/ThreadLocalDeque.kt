@@ -1,10 +1,8 @@
 package dev.marcellogalhardo.injection.core
 
-/**
- * Per-thread stack storage for active resolution frames (cycle detection and scope validation).
- */
-internal interface ThreadLocalDeque<T> {
-    fun get(): ArrayDeque<T>
+/** Per-thread lazily initialized holder used for active resolution cycle detection. */
+internal interface ThreadLocalValue<T> {
+    fun get(): T
 }
 
-internal expect fun <T> threadLocalDeque(): ThreadLocalDeque<T>
+internal expect fun <T> threadLocalValue(initial: () -> T): ThreadLocalValue<T>

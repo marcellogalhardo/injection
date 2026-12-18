@@ -24,6 +24,10 @@ kotlin {
             implementation(projects.injectionCore)
             implementation(libs.kotlinx.benchmark.runtime)
         }
+        jvmMain.dependencies {
+            implementation("io.insert-koin:koin-core:4.0.4")
+            implementation("org.kodein.di:kodein-di:7.25.0")
+        }
     }
 }
 
@@ -36,6 +40,7 @@ benchmark {
             iterationTimeUnit = "ms"
             outputTimeUnit = "ns"
             mode = "avgt"
+            exclude("comparison")
         }
         register("fast") {
             warmups = 1
@@ -44,6 +49,29 @@ benchmark {
             iterationTimeUnit = "ms"
             outputTimeUnit = "ns"
             mode = "avgt"
+            exclude("comparison")
+        }
+        register("koin") {
+            warmups = 2
+            iterations = 3
+            iterationTime = 300
+            iterationTimeUnit = "ms"
+            outputTimeUnit = "ns"
+            mode = "avgt"
+            include("KoinComparisonBenchmark")
+            include("KoinScalingComparisonBenchmark")
+            include("KoinDepthComparisonBenchmark")
+        }
+        register("kodein") {
+            warmups = 2
+            iterations = 3
+            iterationTime = 300
+            iterationTimeUnit = "ms"
+            outputTimeUnit = "ns"
+            mode = "avgt"
+            include("KodeinComparisonBenchmark")
+            include("KodeinScalingComparisonBenchmark")
+            include("KodeinDepthComparisonBenchmark")
         }
     }
     targets {

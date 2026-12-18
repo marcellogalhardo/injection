@@ -120,7 +120,7 @@ internal class DefaultServiceProvider(
     private var closed = false
 
     // Per-thread stack tracks active resolutions for cycle detection and captive-dependency checks.
-    private val resolutionStack = threadLocalDeque<ResolutionFrame>()
+    private val resolutionStack = threadLocalValue(::ResolutionStack)
 
     init {
         if (validateOnBuild) {
@@ -228,7 +228,7 @@ internal class DefaultServiceProvider(
         val stack = resolutionStack.get()
 
         if (validateScopes && descriptor.lifetime == ServiceLifetime.SCOPED) {
-            val enclosingSingleton = stack.lastOrNull { it.lifetime == ServiceLifetime.SINGLETON }
+            val enclosingSingleton = stack.lastSingletonOrNull()
             if (enclosingSingleton != null) {
                 throw IllegalStateException(
                     "Cannot consume scoped service ${descriptor.serviceKey} from singleton ${enclosingSingleton.serviceKey}.",
@@ -250,7 +250,7 @@ internal class DefaultServiceProvider(
 
     private fun resolveSingleton(
         descriptor: ServiceDescriptor,
-        stack: ArrayDeque<ResolutionFrame>,
+        stack: ResolutionStack,
     ): Any {
         synchronized(rootLock) {
             ensureOpenLocked()
@@ -268,7 +268,7 @@ internal class DefaultServiceProvider(
     private fun resolveScoped(
         descriptor: ServiceDescriptor,
         scope: DefaultServiceScope?,
-        stack: ArrayDeque<ResolutionFrame>,
+        stack: ResolutionStack,
     ): Any {
         // When validateScopes is false, resolving scoped from root falls back to root singleton cache.
         if (scope == null) {
@@ -285,17 +285,15 @@ internal class DefaultServiceProvider(
     private fun createInstance(
         descriptor: ServiceDescriptor,
         scope: DefaultServiceScope?,
-        stack: ArrayDeque<ResolutionFrame>,
+        stack: ResolutionStack,
         trackDisposable: Boolean,
     ): Any {
-        if (stack.any { it.serviceKey == descriptor.serviceKey }) {
-            val chain = (stack.map { it.serviceKey.toString() } + descriptor.serviceKey.toString())
-                .joinToString(" -> ")
-            throw IllegalStateException("Circular dependency detected: $chain")
+        if (stack.contains(descriptor.serviceKey)) {
+            throw IllegalStateException("Circular dependency detected: ${stack.formatCycle(descriptor.serviceKey)}")
         }
 
         val activeProvider: ServiceProvider = scope?.serviceProvider ?: this
-        stack.addLast(ResolutionFrame(descriptor.serviceKey, descriptor.lifetime))
+        stack.push(ResolutionFrame(descriptor.serviceKey, descriptor.lifetime))
         eventListener.createStart(descriptor)
         val created = try {
             descriptor.factory(activeProvider)
@@ -303,7 +301,7 @@ internal class DefaultServiceProvider(
             eventListener.createFailed(descriptor, t)
             throw t
         } finally {
-            val _ = stack.removeLast()
+            stack.pop()
         }
         eventListener.createEnd(descriptor, created)
 
@@ -442,6 +440,57 @@ internal class DefaultServiceScope(
                 eventListener.scopeClosed(this)
             }
         }
+    }
+}
+
+// Per-thread resolution stack: linear scan under 8 frames (zero HashSet alloc), O(1) HashSet at depth >= 8.
+private class ResolutionStack {
+    private val frames = ArrayList<ResolutionFrame>()
+    private var activeKeys: HashSet<ServiceKey>? = null
+
+    fun contains(key: ServiceKey): Boolean {
+        val set = activeKeys
+        if (set != null) return set.contains(key)
+        for (i in 0 until frames.size) {
+            if (frames[i].serviceKey == key) return true
+        }
+        return false
+    }
+
+    fun lastSingletonOrNull(): ResolutionFrame? {
+        for (i in frames.lastIndex downTo 0) {
+            val frame = frames[i]
+            if (frame.lifetime == ServiceLifetime.SINGLETON) return frame
+        }
+        return null
+    }
+
+    fun push(frame: ResolutionFrame) {
+        val _ = frames.add(frame)
+        val set = activeKeys
+        if (set != null) {
+            val _ = set.add(frame.serviceKey)
+        } else if (frames.size >= 8) {
+            val promoted = HashSet<ServiceKey>(16)
+            for (i in 0 until frames.size) {
+                val _ = promoted.add(frames[i].serviceKey)
+            }
+            activeKeys = promoted
+        }
+    }
+
+    fun pop() {
+        val removed = frames.removeAt(frames.lastIndex)
+        activeKeys?.let { val _ = it.remove(removed.serviceKey) }
+    }
+
+    fun formatCycle(key: ServiceKey): String {
+        val sb = StringBuilder()
+        for (i in 0 until frames.size) {
+            sb.append(frames[i].serviceKey).append(" -> ")
+        }
+        sb.append(key)
+        return sb.toString()
     }
 }
 

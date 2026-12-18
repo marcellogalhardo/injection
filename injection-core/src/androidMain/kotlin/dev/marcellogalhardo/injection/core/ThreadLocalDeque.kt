@@ -1,9 +1,9 @@
 package dev.marcellogalhardo.injection.core
 
-internal actual fun <T> threadLocalDeque(): ThreadLocalDeque<T> = object : ThreadLocalDeque<T> {
-    private val local = object : ThreadLocal<ArrayDeque<T>>() {
-        override fun initialValue(): ArrayDeque<T> = ArrayDeque()
+internal actual fun <T> threadLocalValue(initial: () -> T): ThreadLocalValue<T> = object : ThreadLocalValue<T> {
+    private val local = object : ThreadLocal<T>() {
+        override fun initialValue(): T = initial()
     }
 
-    override fun get(): ArrayDeque<T> = local.get() ?: ArrayDeque<T>().also(local::set)
+    override fun get(): T = local.get() ?: initial().also(local::set)
 }
