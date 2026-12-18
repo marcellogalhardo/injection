@@ -26,7 +26,7 @@ kotlin {
         }
         jvmMain.dependencies {
             implementation("io.insert-koin:koin-core:4.2.2")
-            implementation("org.kodein.di:kodein-di:7.25.0")
+            implementation("org.kodein.di:kodein-di:7.33.0")
         }
     }
 }
