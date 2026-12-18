@@ -73,6 +73,15 @@ benchmark {
             include("KodeinScalingComparisonBenchmark")
             include("KodeinDepthComparisonBenchmark")
         }
+        register("typeKey") {
+            warmups = 2
+            iterations = 3
+            iterationTime = 300
+            iterationTimeUnit = "ms"
+            outputTimeUnit = "ns"
+            mode = "avgt"
+            include("TypeKeyComparisonBenchmark")
+        }
     }
     targets {
         register("jvm") {

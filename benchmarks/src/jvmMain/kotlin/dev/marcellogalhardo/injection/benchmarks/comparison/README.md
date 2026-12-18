@@ -1,12 +1,15 @@
 # JVM Reference Benchmarks
 
-Internal JVM JMH benchmarks comparing `injection-core` alongside [Koin](https://github.com/InsertKoinIO/koin) (`4.0.4`) and [Kodein-DI](https://github.com/kosi-libs/Kodein) (`7.25.0`).
+Internal JVM JMH benchmarks for exploring design trade-offs, differences, and optimization opportunities in `injection-core` alongside [Koin](https://github.com/InsertKoinIO/koin) (`4.0.4`) and [Kodein-DI](https://github.com/kosi-libs/Kodein) (`7.25.0`).
+
+These benchmarks exist to catch bottlenecks in `injection-core` (for example, the depth suite surfaced an O(depth^2) linear cycle scan that led to `ResolutionStack`) and to compare different architectural choices under identical workloads.
 
 Measured on Apple Silicon, JDK 25 (`avgt`, lower is faster). Excluded from the default `:benchmarks:jvmBenchmark` task; run explicitly with:
 
 ```bash
 ./gradlew :benchmarks:jvmKoinBenchmark
 ./gradlew :benchmarks:jvmKodeinBenchmark
+./gradlew :benchmarks:jvmTypeKeyBenchmark
 ```
 
 ## Primitives
@@ -42,3 +45,39 @@ Measured on Apple Silicon, JDK 25 (`avgt`, lower is faster). Excluded from the d
 | `transientChainResolve` | `injection-core` | 53.9–55.0 ns | 475–489 ns | 2.00–2.35 us | 8.77–8.86 us |
 | `transientChainResolve` | Kodein-DI 7.25.0 | 67.7 ns | 786 ns | 10.8 us | 138 us |
 | `transientChainResolve` | Koin 4.0.4 | 326 ns | 1.69 us | 9.27 us | 36.1 us |
+
+## Type Keys: `KClass` vs `KType`
+
+Full `ServiceProvider` comparison (`injection-core` temporarily patched to `KClass<*>` vs standard `KType`, `jvmFastBenchmark`, Apple Silicon, JDK 25):
+
+| Benchmark | `KType` | `KClass` |
+|---|---:|---:|
+| `singletonGet` | 19.5 ns | 11.2 ns |
+| `keyedSingletonGet` | 16.5 ns | 12.6 ns |
+| `scopedGet` | 21.7 ns | 13.0 ns |
+| `transientGet` | 57.1 ns | 33.5 ns |
+| `createConstructorRef` (2 deps) | 90.3 ns | 52.3 ns |
+| `getAll` (3 plugins) | 46.1 ns | 25.8 ns |
+| `createScopeAndResolve` | 90.3 ns | 70.2 ns |
+| `buildProviderValidated` | 636 ns | 581 ns |
+| `singletonLookup` (10k services) | 18.5 ns | 14.6 ns |
+| `buildProvider` (10k services) | 192 us | 172 us |
+| `getAll` (10k services) | 77.6 us | 78.6 us |
+| `transientChainResolve` (depth 200) | 8.99 us | 7.27 us |
+| `validateOnBuildChain` (depth 200) | 1.08 ms | 772 us |
+
+Isolated map lookup cost (`TypeKeyComparisonBenchmark`):
+
+| Lookup | `KClass` map | `KType` map | `ServiceProvider.get` (`KType`) |
+|---|---:|---:|---:|
+| Simple (`Clock`) | 3.83 ns | 10.8 ns | 18.6 ns |
+| Keyed simple (`Clock`, `"utc"`) | 5.86 ns | 12.2 ns | 16.0 ns |
+| Generic (`Repo<String>`) | 5.98 ns (manual key) | 22.5 ns | 29.4 ns |
+| Nested generic (`Map<String, List<Int>>`) | erased | 66.8 ns | 92.6 ns |
+
+| Aspect | `KClass<*>` (Koin) | `TypeToken<T>` (Kodein-DI) | `KType` / `typeOf<T>()` (`injection-core`) |
+|---|---|---|---|
+| **Generic arguments** | Erased (`Repo<String>` and `Repo<Int>` collide without qualifiers) | Preserved | Preserved (`Repo<String>` and `Repo<Int>` are distinct keys) |
+| **Key creation cost** | Constant `KClass` reference | Allocates/matches `TypeToken` | Allocates `TypeReference` (often scalar-replaced by JVM JIT) |
+| **R8 / KMP compatibility** | Safe across all targets | Safe across all targets | Safe across all targets (compiles to plain `Class` literals) |
+| **Trade-off** | Fastest raw key, requires manual qualifiers for generics | Rich generic/variance matching, heavier lookup tree | O(1) map lookup with full generic keys (+6–7 ns over `KClass` for simple types) |
