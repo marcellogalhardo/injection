@@ -1,8 +1,8 @@
 # JVM Reference Benchmarks
 
-Internal JVM JMH benchmarks for exploring design trade-offs, differences, and optimization opportunities in `injection`, alongside reference measurements for [Koin](https://github.com/InsertKoinIO/koin) (`4.0.4`) and [Kodein-DI](https://github.com/kosi-libs/Kodein) (`7.25.0`).
+Internal JVM JMH benchmarks for exploring design trade-offs and identifying optimization opportunities in `injection`, using [Koin](https://github.com/InsertKoinIO/koin) (`4.0.4`) and [Kodein-DI](https://github.com/kosi-libs/Kodein) (`7.25.0`) as reference baselines.
 
-These benchmarks exist to evaluate design choices (such as `KType` vs `KClass` keys) and catch bottlenecks in `injection` (for example, the depth suite surfaced an O(depth^2) linear cycle scan that led to `ResolutionStack`).
+Each library optimizes for different goals (for example, Koin provides rich framework integrations and runtime module loading, and Kodein-DI provides flexible `TypeToken` and variance matching). These numbers are strictly exploratory to evaluate choices like `KType` vs `KClass` keys and catch internal bottlenecks in `injection` (such as the O(depth^2) cycle scan that led to `ResolutionStack`).
 
 Measured on Apple Silicon, JDK 25 (`avgt`, lower is faster). Excluded from the default `:benchmarks:jvmBenchmark` task; run explicitly with:
 

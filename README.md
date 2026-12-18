@@ -39,12 +39,13 @@ import dev.marcellogalhardo.injection.core.ServiceProvider
 import dev.marcellogalhardo.injection.core.addScoped
 import dev.marcellogalhardo.injection.core.addSingleton
 import dev.marcellogalhardo.injection.core.addTransient
+import dev.marcellogalhardo.injection.core.create
 import dev.marcellogalhardo.injection.core.get
 
 val services = ServiceCollection()
-    .addSingleton<Clock> { SystemClock() }
-    .addScoped<Session> { Session(get()) }
-    .addTransient<Handler> { Handler(get(), get()) }
+    .addSingleton<Clock> { create(::SystemClock) }
+    .addScoped<Session> { create(::Session) }
+    .addTransient<Handler> { create(::Handler) }
 
 val provider = ServiceProvider(
     services = services,
