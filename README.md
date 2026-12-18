@@ -1,6 +1,6 @@
 # Injection
 
-A Kotlin Multiplatform implementation of [Microsoft.Extensions.DependencyInjection](https://learn.microsoft.com/en-us/dotnet/core/extensions/dependency-injection): zero-reflection, zero-codegen DI container that runs on any Kotlin target.
+A Kotlin Multiplatform implementation of [Microsoft.Extensions.DependencyInjection](https://learn.microsoft.com/en-us/dotnet/core/extensions/dependency-injection): zero-reflection, zero-codegen [IoC Container](https://en.wikipedia.org/wiki/Inversion_of_control) that runs on any Kotlin target.
 
 ## Modules
 
