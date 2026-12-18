@@ -25,7 +25,7 @@ kotlin {
             implementation(libs.kotlinx.benchmark.runtime)
         }
         jvmMain.dependencies {
-            implementation("io.insert-koin:koin-core:4.0.4")
+            implementation("io.insert-koin:koin-core:4.2.2")
             implementation("org.kodein.di:kodein-di:7.25.0")
         }
     }
