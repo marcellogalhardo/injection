@@ -51,6 +51,7 @@ kotlin {
         commonMain.dependencies {
             api(projects.injectionCore)
             implementation(libs.compose.runtime)
+            implementation(libs.compose.runtime.retain)
         }
         commonTest.dependencies {
             implementation(kotlin("test"))
@@ -69,6 +70,6 @@ mavenPublishing {
     }
     pom {
         name.set("injection-compose")
-        description.set("Compose Multiplatform bindings providing LocalServiceProvider and rememberServiceScope for injection-core.")
+        description.set("Compose Multiplatform bindings providing LocalServiceProvider, rememberServiceScope, and retainServiceScope for injection-core.")
     }
 }

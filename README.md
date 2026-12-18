@@ -5,7 +5,7 @@ A Kotlin Multiplatform implementation of [Microsoft.Extensions.DependencyInjecti
 ## Modules
 
 - `injection-core`: `ServiceCollection`, `ServiceProvider`, `ServiceScope`, `ServiceScopeFactory`, `ServiceDescriptor`, `ServiceLifetime`, `ServiceEventListener`, `create`.
-- `injection-compose`: Optional Compose Multiplatform bindings providing `LocalServiceProvider` and `rememberServiceScope`.
+- `injection-compose`: Optional Compose Multiplatform bindings providing `LocalServiceProvider`, `rememberServiceScope`, and `retainServiceScope`.
 
 All Android artifacts ship with bundled ART Baseline Profiles.
 
@@ -84,7 +84,7 @@ fun App(provider: ServiceProvider) {
     CompositionLocalProvider(LocalServiceProvider provides provider) {
         val clock = LocalServiceProvider.current.get<Clock>()
 
-        // Scoped services live for this composition and close automatically on leave:
+        // Composition-bound scope (closes on leave), or use retainServiceScope() to survive config changes:
         val scope = rememberServiceScope()
         CompositionLocalProvider(LocalServiceProvider provides scope.serviceProvider) {
             val session = LocalServiceProvider.current.get<Session>()
