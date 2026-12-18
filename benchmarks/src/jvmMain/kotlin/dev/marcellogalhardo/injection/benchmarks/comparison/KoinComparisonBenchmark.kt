@@ -21,9 +21,9 @@ import org.koin.dsl.koinApplication
 import org.koin.dsl.module
 
 /**
- * JVM JMH reference comparison between `injection-core` and Koin 4.0.4 (Apple Silicon, JDK 25).
+ * JVM JMH reference comparison between `injection` and Koin 4.0.4 (Apple Silicon, JDK 25).
  *
- * | Operation | `injection-core` | Koin 4.0.4 |
+ * | Operation | `injection` | Koin 4.0.4 |
  * |---|---:|---:|
  * | `singletonGet` | 18.6 ns | 69.5 ns |
  * | `keyedSingletonGet` | 16.1 ns | 72.6 ns |

@@ -17,11 +17,11 @@ import org.koin.dsl.koinApplication
 import org.koin.dsl.module
 
 /**
- * JVM JMH depth reference between `injection-core` and Koin 4.0.4 (1 to 200 transient chain, Apple Silicon, JDK 25).
+ * JVM JMH depth reference between `injection` and Koin 4.0.4 (1 to 200 transient chain, Apple Silicon, JDK 25).
  *
  * | Operation | Library | 1 | 10 | 50 | 200 |
  * |---|---|---:|---:|---:|---:|
- * | `transientChainResolve` | `injection-core` | 55.0 ns | 475 ns | 2.35 us | 8.77 us |
+ * | `transientChainResolve` | `injection` | 55.0 ns | 475 ns | 2.35 us | 8.77 us |
  * | `transientChainResolve` | Koin 4.0.4 | 326 ns | 1.69 us | 9.27 us | 36.1 us |
  */
 @State(Scope.Benchmark)

@@ -17,11 +17,11 @@ import org.kodein.di.direct
 import org.kodein.di.instance
 
 /**
- * JVM JMH depth reference between `injection-core` and Kodein-DI 7.25.0 (1 to 200 transient chain, Apple Silicon, JDK 25).
+ * JVM JMH depth reference between `injection` and Kodein-DI 7.25.0 (1 to 200 transient chain, Apple Silicon, JDK 25).
  *
  * | Operation | Library | 1 | 10 | 50 | 200 |
  * |---|---|---:|---:|---:|---:|
- * | `transientChainResolve` | `injection-core` | 53.9 ns | 489 ns | 2.00 us | 8.86 us |
+ * | `transientChainResolve` | `injection` | 53.9 ns | 489 ns | 2.00 us | 8.86 us |
  * | `transientChainResolve` | Kodein-DI 7.25.0 | 67.7 ns | 786 ns | 10.8 us | 138 us |
  */
 @State(Scope.Benchmark)

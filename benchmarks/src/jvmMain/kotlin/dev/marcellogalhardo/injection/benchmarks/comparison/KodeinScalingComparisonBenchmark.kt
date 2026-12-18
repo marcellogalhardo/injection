@@ -22,15 +22,15 @@ import org.kodein.di.instance
 import org.kodein.di.singleton
 
 /**
- * JVM JMH scaling reference between `injection-core` and Kodein-DI 7.25.0 (1 to 10,000 services, Apple Silicon, JDK 25).
+ * JVM JMH scaling reference between `injection` and Kodein-DI 7.25.0 (1 to 10,000 services, Apple Silicon, JDK 25).
  *
  * | Operation | Library | 1 | 10 | 100 | 1,000 | 10,000 |
  * |---|---|---:|---:|---:|---:|---:|
- * | `singletonLookup` | `injection-core` | 16.2 ns | 16.6 ns | 15.9 ns | 19.2 ns | 21.0 ns |
+ * | `singletonLookup` | `injection` | 16.2 ns | 16.6 ns | 15.9 ns | 19.2 ns | 21.0 ns |
  * | `singletonLookup` | Kodein-DI 7.25.0 | 49.0 ns | 43.4 ns | 54.4 ns | 54.2 ns | 55.5 ns |
- * | `buildProvider` | `injection-core` | 26.7 ns | 168 ns | 1.89 us | 20.4 us | 202 us |
+ * | `buildProvider` | `injection` | 26.7 ns | 168 ns | 1.89 us | 20.4 us | 202 us |
  * | `buildProvider` | Kodein-DI 7.25.0 | 236 ns | 1.24 us | 13.7 us | 126 us | 1.24 ms |
- * | `getAll` | `injection-core` | 23.4 ns | 72.4 ns | 580 ns | 6.25 us | 101 us |
+ * | `getAll` | `injection` | 23.4 ns | 72.4 ns | 580 ns | 6.25 us | 101 us |
  * | `getAll` | Kodein-DI 7.25.0 | 163 ns | 405 ns | 3.31 us | 47.3 us | 507 us |
  */
 @State(Scope.Benchmark)

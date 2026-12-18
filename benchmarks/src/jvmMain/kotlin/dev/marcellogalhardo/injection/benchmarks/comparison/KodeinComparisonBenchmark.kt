@@ -29,9 +29,9 @@ import org.kodein.di.scoped
 import org.kodein.di.singleton
 
 /**
- * JVM JMH reference comparison between `injection-core` and Kodein-DI 7.25.0 (Apple Silicon, JDK 25).
+ * JVM JMH reference comparison between `injection` and Kodein-DI 7.25.0 (Apple Silicon, JDK 25).
  *
- * | Operation | `injection-core` | Kodein-DI 7.25.0 |
+ * | Operation | `injection` | Kodein-DI 7.25.0 |
  * |---|---:|---:|
  * | `singletonGet` | 18.5 ns | 45.2 ns |
  * | `keyedSingletonGet` | 16.0 ns | 43.4 ns |

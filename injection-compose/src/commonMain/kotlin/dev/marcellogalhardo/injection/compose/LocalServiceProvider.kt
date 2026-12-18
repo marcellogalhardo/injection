@@ -21,22 +21,26 @@ public val LocalServiceProvider: ProvidableCompositionLocal<ServiceProvider> =
     }
 
 /**
- * Creates and remembers a [ServiceScope] from [parent], closing it automatically when this
- * composable leaves the composition, when [parent] changes, or if composition is abandoned.
+ * Creates and remembers a [ServiceScope] from [serviceProvider], closing it automatically when
+ * this composable leaves the composition, when [serviceProvider] changes, or if composition is
+ * abandoned.
  */
 @Composable
 public fun rememberServiceScope(
-    parent: ServiceProvider = LocalServiceProvider.current,
-): ServiceScope = remember(parent) { RememberedServiceScopeHolder(parent.createScope()) }.scope
+    serviceProvider: ServiceProvider = LocalServiceProvider.current,
+): ServiceScope =
+    remember(serviceProvider) { RememberedServiceScopeHolder(serviceProvider.createScope()) }.scope
 
 /**
- * Creates and retains a [ServiceScope] from [parent] across configuration changes or transient
- * composition exits, closing it automatically when retired, when [parent] changes, or if unused.
+ * Creates and retains a [ServiceScope] from [serviceProvider] across configuration changes or
+ * transient composition exits, closing it automatically when retired, when [serviceProvider]
+ * changes, or if unused.
  */
 @Composable
 public fun retainServiceScope(
-    parent: ServiceProvider = LocalServiceProvider.current,
-): ServiceScope = retain(parent) { RetainedServiceScopeHolder(parent.createScope()) }.scope
+    serviceProvider: ServiceProvider = LocalServiceProvider.current,
+): ServiceScope =
+    retain(serviceProvider) { RetainedServiceScopeHolder(serviceProvider.createScope()) }.scope
 
 private class RememberedServiceScopeHolder(val scope: ServiceScope) : RememberObserver {
     override fun onRemembered() = Unit

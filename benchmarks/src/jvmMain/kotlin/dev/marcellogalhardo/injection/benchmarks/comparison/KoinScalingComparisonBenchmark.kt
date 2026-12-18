@@ -20,15 +20,15 @@ import org.koin.dsl.koinApplication
 import org.koin.dsl.module
 
 /**
- * JVM JMH scaling reference between `injection-core` and Koin 4.0.4 (1 to 10,000 services, Apple Silicon, JDK 25).
+ * JVM JMH scaling reference between `injection` and Koin 4.0.4 (1 to 10,000 services, Apple Silicon, JDK 25).
  *
  * | Operation | Library | 1 | 10 | 100 | 1,000 | 10,000 |
  * |---|---|---:|---:|---:|---:|---:|
- * | `singletonLookup` | `injection-core` | 16.7 ns | 15.8 ns | 16.6 ns | 18.1 ns | 16.9 ns |
+ * | `singletonLookup` | `injection` | 16.7 ns | 15.8 ns | 16.6 ns | 18.1 ns | 16.9 ns |
  * | `singletonLookup` | Koin 4.0.4 | 71.9 ns | 75.1 ns | 73.3 ns | 81.1 ns | 85.0 ns |
- * | `buildProvider` | `injection-core` | 23.9 ns | 158 ns | 1.73 us | 19.2 us | 189 us |
+ * | `buildProvider` | `injection` | 23.9 ns | 158 ns | 1.73 us | 19.2 us | 189 us |
  * | `buildProvider` | Koin 4.0.4 | 260 ns | 1.05 us | 13.5 us | 114 us | 1.30 ms |
- * | `getAll` | `injection-core` | 28.2 ns | 70.6 ns | 564 ns | 5.93 us | 101 us |
+ * | `getAll` | `injection` | 28.2 ns | 70.6 ns | 564 ns | 5.93 us | 101 us |
  * | `getAll` | Koin 4.0.4 | 85.7 ns | 356 ns | 3.33 us | 37.1 us | 555 us |
  */
 @State(Scope.Benchmark)
