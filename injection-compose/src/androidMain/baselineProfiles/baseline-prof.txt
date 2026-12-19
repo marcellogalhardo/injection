@@ -1,2 +1,0 @@
-# Baseline profile for injection-compose (packaged into Android AAR for ART AOT pre-compilation)
-HSPLdev/marcellogalhardo/injection/compose/**;->**(**)**

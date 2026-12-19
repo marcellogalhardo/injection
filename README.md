@@ -7,8 +7,6 @@ A Kotlin Multiplatform implementation of [Microsoft.Extensions.DependencyInjecti
 - `injection-core`: `ServiceCollection`, `ServiceProvider`, `ServiceScope`, `ServiceScopeFactory`, `ServiceDescriptor`, `ServiceLifetime`, `ServiceEventListener`, `create`.
 - `injection-compose`: Optional Compose Multiplatform bindings providing `LocalServiceProvider`, `rememberServiceScope`, and `retainServiceScope`.
 
-All Android artifacts ship with bundled ART Baseline Profiles.
-
 ## Targets
 
 - Android (`minSdk = 21`)
