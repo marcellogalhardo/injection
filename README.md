@@ -13,6 +13,7 @@ A Kotlin Multiplatform implementation of [Microsoft.Extensions.DependencyInjecti
 - JVM (JDK 11)
 - iOS (`iosArm64`, `iosSimulatorArm64`)
 - macOS (`macosArm64`)
+- Linux (`linuxX64`, `linuxArm64`, `injection-core` only)
 - Web (`js`, `wasmJs`)
 
 ## Installation
