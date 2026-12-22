@@ -1,6 +1,6 @@
 # Injection
 
-A Kotlin Multiplatform implementation of [Microsoft.Extensions.DependencyInjection](https://learn.microsoft.com/en-us/dotnet/core/extensions/dependency-injection): zero-reflection, zero-codegen [IoC Container](https://en.wikipedia.org/wiki/Inversion_of_control) that runs on any Kotlin target.
+A Kotlin Multiplatform implementation of [Microsoft.Extensions.DependencyInjection](https://learn.microsoft.com/en-us/dotnet/core/extensions/dependency-injection): a minimalist, flat-scoped, zero-reflection, zero-codegen IoC container that runs on any Kotlin target.
 
 ## Modules
 
@@ -28,7 +28,7 @@ dependencies {
 }
 ```
 
-(Replace `{Tag}` with the [latest release version](https://github.com/marcellogalhardo/injection/releases))
+Published on [Maven Central](https://central.sonatype.com/namespace/dev.marcellogalhardo.injection). Replace `{Tag}` with the [latest release version](https://github.com/marcellogalhardo/injection/releases).
 
 ## Quick Start
 
