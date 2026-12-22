@@ -33,14 +33,6 @@ dependencies {
 ## Quick Start
 
 ```kotlin
-import dev.marcellogalhardo.injection.core.ServiceCollection
-import dev.marcellogalhardo.injection.core.ServiceProvider
-import dev.marcellogalhardo.injection.core.addScoped
-import dev.marcellogalhardo.injection.core.addSingleton
-import dev.marcellogalhardo.injection.core.addTransient
-import dev.marcellogalhardo.injection.core.create
-import dev.marcellogalhardo.injection.core.get
-
 val services = ServiceCollection()
     .addSingleton<Clock> { create(::SystemClock) }
     .addScoped<Session> { create(::Session) }
@@ -74,11 +66,6 @@ val services = ServiceCollection()
 ### Compose Multiplatform
 
 ```kotlin
-import androidx.compose.runtime.CompositionLocalProvider
-import dev.marcellogalhardo.injection.compose.LocalServiceProvider
-import dev.marcellogalhardo.injection.compose.rememberServiceScope
-import dev.marcellogalhardo.injection.core.get
-
 @Composable
 fun App(provider: ServiceProvider) {
     CompositionLocalProvider(LocalServiceProvider provides provider) {
